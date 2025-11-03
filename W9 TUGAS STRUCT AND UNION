@@ -1,0 +1,92 @@
+#include <iostream>
+#include <iomanip>
+#include <string>
+using namespace std;
+
+const int SIZE = 20;
+
+struct studentType {
+    string studentFName;
+    string studentLName;
+    int testScore;
+    char grade;
+};
+
+// Function Prototypes
+void readData(studentType s[]);
+void assignGrade(studentType s[]);
+int findHighestScore(studentType s[]);
+void printHighestStudents(studentType s[], int maxScore);
+void printAll(studentType s[]);
+
+int main() {
+    studentType classList[SIZE];
+
+    readData(classList);
+    assignGrade(classList);
+
+    cout << left << setw(15) << "Last Name" 
+         << setw(15) << "First Name" 
+         << setw(10) << "Score" 
+         << "Grade" << endl;
+    cout << "---------------------------------------------" << endl;
+
+    printAll(classList);
+
+    int maxScore = findHighestScore(classList);
+    printHighestStudents(classList, maxScore);
+
+    return 0;
+}
+
+// a. Read student data
+void readData(studentType s[]) {
+    for (int i = 0; i < SIZE; i++) {
+        cout << "Enter first name, last name, and test score for student " << (i+1) << ": ";
+        cin >> s[i].studentFName >> s[i].studentLName >> s[i].testScore;
+    }
+}
+
+// b. Assign grade
+void assignGrade(studentType s[]) {
+    for (int i = 0; i < SIZE; i++) {
+        if (s[i].testScore >= 90) s[i].grade = 'A';
+        else if (s[i].testScore >= 80) s[i].grade = 'B';
+        else if (s[i].testScore >= 70) s[i].grade = 'C';
+        else if (s[i].testScore >= 60) s[i].grade = 'D';
+        else s[i].grade = 'F';
+    }
+}
+
+// c. Find highest test score
+int findHighestScore(studentType s[]) {
+    int maxScore = s[0].testScore;
+    for (int i = 1; i < SIZE; i++)
+        if (s[i].testScore > maxScore)
+            maxScore = s[i].testScore;
+    return maxScore;
+}
+
+// Print all students
+void printAll(studentType s[]) {
+    for (int i = 0; i < SIZE; i++) {
+        cout << left 
+             << setw(15) << s[i].studentLName + "," 
+             << setw(15) << s[i].studentFName 
+             << setw(10) << s[i].testScore 
+             << s[i].grade << endl;
+    }
+}
+
+// d. Print highest-scoring students
+void printHighestStudents(studentType s[], int maxScore) {
+    cout << "\nHighest Score: " << maxScore << endl;
+    cout << "Student(s) with highest score:\n";
+
+    for (int i = 0; i < SIZE; i++) {
+        if (s[i].testScore == maxScore) {
+            cout << s[i].studentLName << ", " << s[i].studentFName << endl;
+        }
+    }
+}
+A
